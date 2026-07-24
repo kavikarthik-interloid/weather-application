@@ -4,7 +4,6 @@ import { LuSun } from "react-icons/lu";
 import { WiStrongWind } from "react-icons/wi";
 import { MdOutlineVisibility } from "react-icons/md";
 import { VscPercentage } from "react-icons/vsc";
-import WeatherImages from "../components/WeatherImages";
 
 const HeroSection = ({ data }) => {
   const details = data.location;

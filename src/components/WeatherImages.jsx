@@ -2,7 +2,7 @@ import Blizzard from "../assets/blizzard.jpg";
 import BlowingSnow from "../assets/blowing-snow.jpg";
 import BlowingDust from "../assets/blowing-dust.jpg";
 import cloudly from "../assets/cloudly.jpg";
-import Clear from "../assets/clear.jpg"
+import Clear from "../assets/clear.jpg";
 import DustHaze from "../assets/dust-haze.jpg";
 import Dust from "../assets/dust.webp";
 import DustyStorm from "../assets/dusty-storm.jpg";
@@ -61,30 +61,30 @@ import ThunderyOutbreaksPossible from "../assets/thundery-outbreaks-possible.jpg
 import TorrentialRainShower from "../assets/torrential-rain-shower.jpg";
 
 export const conditionImages = {
-  "Sunny": Sunny,
+  Sunny: Sunny,
   "Partly cloudy": PartlyCloud,
   "Partly Cloudy": PartlyCloud,
-  "Cloudy": cloudly,
-  "Clear": Clear,
-  "Overcast": Overcast,
+  Cloudy: cloudly,
+  Clear: Clear,
+  Overcast: Overcast,
 
-  "Mist": Mist,
-  "Fog": Fog,
+  Mist: Mist,
+  Fog: Fog,
   "Freezing fog": FreezingFog,
-  "Haze": Haze,
+  Haze: Haze,
   "Dust haze": DustHaze,
   "Storm haze": StormHaze,
-  "Smog": Smog,
+  Smog: Smog,
   "Severe smog": SevereSmog,
-  "Smoke": Smoke,
+  Smoke: Smoke,
 
   "Blowing snow": BlowingSnow,
-  "Blizzard": Blizzard,
+  Blizzard: Blizzard,
   "Blowing dust": BlowingDust,
-  "Dust": Dust,
+  Dust: Dust,
   "Dusty storm": DustyStorm,
   "Saharan dust": SaharanDust,
-  "Sandstorm": Sandstorm,
+  Sandstorm: Sandstorm,
   "Severe sandstorm": SevereSandstorm,
 
   "Patchy light drizzle": PatchyLightDrizzle,
@@ -94,6 +94,7 @@ export const conditionImages = {
   "Patchy freezing drizzle possible": PatchyFreezingDrizzlePossible,
 
   "Patchy rain possible": PatchyRainPossible,
+  "Patchy light rain": PatchyRainPossible,
   "Light rain": LightRain,
   "Moderate rain": ModerateRain,
   "Moderate rain at times": ModerateRainAtTimes,
@@ -110,7 +111,7 @@ export const conditionImages = {
   "Patchy light rain with thunder": PatchyLightRainWithThunder,
   "Moderate or heavy rain with thunder": ModerateOrHeavyRainWithThunder,
   "Thundery outbreaks possible": ThunderyOutbreaksPossible,
-
+  "Thundery outbreaks in nearby": ThunderyOutbreaksPossible,
   "Patchy snow possible": PatchySnowPossible,
   "Patchy light snow": PatchyLightSnow,
   "Light snow": LightSnow,
@@ -134,18 +135,15 @@ export const conditionImages = {
 
   "Ice pellets": IcePellets,
   "Light showers of ice pellets": LightShowersOfIcePellets,
-  "Moderate or heavy showers of ice pellets": ModerateOrHeavyShowersOfIcePellets,
+  "Moderate or heavy showers of ice pellets":
+    ModerateOrHeavyShowersOfIcePellets,
 };
 
-const WeatherImages = ({current}) => {
+const WeatherImages = ({ current }) => {
   // console.log(data)
-    const currentcondition =current && current.current.condition.text;
-    
-    const weatherImage = conditionImages[currentcondition];
+  const currentcondition = current && current.current.condition.text;
 
-  return (     
-    <img src={weatherImage} alt={currentcondition}/>
-  )
-}
+  return <img src={weatherImage} alt={currentcondition} />;
+};
 
 export default WeatherImages;
