@@ -10,7 +10,6 @@ const Home = () => {
   const [search, setSearch] = useState();
   const fetchData = async () => {
     const response = await getData("gobi");
-    // console.log(response);
     setData(response);
   };
 
@@ -25,14 +24,6 @@ const Home = () => {
   };
 
   const weatherImage = conditionImages[data && data.current.condition.text];
-
-  // const HourlyForecast = async(e) => {
-  //   const futureData = await hourlyForecast(data);
-  //   setData(futureData)
-  //   // console.log(response);
-  // };
-  // console.log('data', data)
-
   return (
     <>
       <div

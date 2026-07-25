@@ -28,26 +28,45 @@ const HourlyForecast = ({ data }) => {
 
   const hours = foreCastData.forecast.forecastday[0].hour;
   const CurrentTime = new Date(foreCastData.location.localtime);
-  // console.log('CurrentTime', CurrentTime)
   const accurateHour = CurrentTime.getHours();
-  // console.log('accurateHour', accurateHour)
 
   const upcomingHours = hours.slice(accurateHour, accurateHour + 6);
   console.log("upcomingHours", upcomingHours);
 
   return (
-    <section className="w-full p-4">
-      <div className="w-full max-w-full relative overflow-hidden rounded-3xl bg-transparent border border-white/40 shadow-2xl p-8 mx-auto ">
-        <div>
+    <section className="w-full p-4 ">
+      <div className="w-full max-w-full relative flex flex-col gap-4 overflow-hidden rounded-3xl bg-transparent border border-white/40 shadow-2xl p-8 mx-auto ">
+        <div className="flex flex-col mobile:flex-row mobile:justify-between font-bold text-white [text-shadow:2px_2px_5px_rgba(0,0,0,0.7)]">
           <h1>Hourly ForeCast</h1>
-          <p> condition for the next 24 hours</p>
+          <p> Condition for the next 6 hours</p>
         </div>
-      {upcomingHours.map((hour) => (
-        <div key={hour.time}>
-          <span>{hour.condition.text}</span>
-          <img src={hour.condition.icon} />
+        <div className="flex flex-col gap-4 w-full bg-transparent lg:flex-row lg:justify-center grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 ">
+          {upcomingHours.map((hour) => (
+            <div
+              key={hour.time}
+              className="w-full flex flex-col items-center gap-3 justify-center border border-white/40 p-4 rounded-3xl shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:bg-white/90 hover:border-white/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.25)]"
+            >
+              <p className="flex justify-between w-full">
+              <span className="flex items-self text-white [text-shadow:2px_2px_5px_rgba(0,0,0,0.7)] font-bold">
+                {new Date(hour.time).toLocaleTimeString([],{
+                  hour: "numeric",
+                  hour12: true,
+                })}
+              </span>
+              <span className="text-white [text-shadow:2px_2px_5px_rgba(0,0,0,0.7)]">
+                {hour.condition.text}
+              </span>
+              </p>
+              <img src={hour.condition.icon} />
+              <h2 className="text-[30px] relative md:text-[40px] font-bold text-white [text-shadow:2px_2px_5px_rgba(0,0,0,0.7)]">
+                {hour.temp_c}{" "}
+                <span className="text-[20px] md:text-[30px] absolute bottom-3 font-thin text-xs [text-shadow:2px_2px_5px_rgba(0,0,0,0.7)]">
+                  °C
+                </span>{" "}
+              </h2>
+            </div>
+          ))}
         </div>
-      ))}
       </div>
     </section>
   );

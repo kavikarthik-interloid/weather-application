@@ -1,9 +1,7 @@
-import Home from "./page/Home"
+import Home from "./page/Home";
 
 const App = () => {
-  return (
-    <Home />
-  )
-}
+  return <Home />;
+};
 
-export default App
+export default App;

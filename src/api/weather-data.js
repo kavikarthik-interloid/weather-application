@@ -1,4 +1,4 @@
-export const getData = async(name) => {
+export const getData = async (name) => {
   try {
     const response = await fetch(
       `https://api.weatherapi.com/v1/current.json?q=${name}&key=23766dd7a0624a318ee73707262107%20`,
@@ -11,7 +11,6 @@ export const getData = async(name) => {
       },
     );
     const listData = await response.json();
-    // console.log(listData)
     if (!response.ok) {
       return {
         message: "failed to get Data",
@@ -31,12 +30,11 @@ export const searchData = async (name) => {
         method: "GET",
         headers: {
           "content-type": "application/json",
-           Accept: "application/json",
+          Accept: "application/json",
         },
       },
     );
     const listData = await response.json();
-    // console.log(listData)
     if (!response.ok) {
       return {
         message: "failed to get Data",
@@ -48,8 +46,7 @@ export const searchData = async (name) => {
   }
 };
 
-export const hourlyForecast = async(name) => {
-  // console.log(name, "dasda")
+export const hourlyForecast = async (name) => {
   try {
     const response = await fetch(
       `https://api.weatherapi.com/v1/forecast.json?q=${name}&days=1&key=23766dd7a0624a318ee73707262107%20`,
@@ -61,9 +58,7 @@ export const hourlyForecast = async(name) => {
         },
       },
     );
-    // console.log('response', response)
     const forecastData = await response.json();
-    // console.log(forecastData)
     if (!response.ok) {
       return response;
     }

@@ -42,6 +42,7 @@ import PatchyFreezingDrizzlePossible from "../assets/patchy-freezing-drizzle-pos
 import PatchyHeavySnow from "../assets/patchy-heavy-snow.jpg";
 import PatchyLightDrizzle from "../assets/patchy-light-drizzle.jpg";
 import PatchyLightRainWithThunder from "../assets/patchy-light-rain-with-thunder.jpg";
+import patchyRainNearby from "../assets/patchyRainNearby.jpg"
 import PatchyLightRain from "../assets/patchy-light-rain.jpg";
 import PatchyLightSnowWithThunderWeather from "../assets/patchy-light-snow-with-thunder-weather.jpeg";
 import PatchyLightSnow from "../assets/patchy-light-snow.jpg";
@@ -92,9 +93,10 @@ export const conditionImages = {
   "Freezing drizzle": FreezingDrizzle,
   "Heavy freezing drizzle": HeavyFreezingDrizzle,
   "Patchy freezing drizzle possible": PatchyFreezingDrizzlePossible,
-
+ 
   "Patchy rain possible": PatchyRainPossible,
-  "Patchy light rain": PatchyRainPossible,
+  "Patchy light rain": PatchyLightRain,
+  "Patchy rain nearby": patchyRainNearby,
   "Light rain": LightRain,
   "Moderate rain": ModerateRain,
   "Moderate rain at times": ModerateRainAtTimes,
@@ -109,6 +111,7 @@ export const conditionImages = {
   "Moderate or heavy freezing rain": ModerateOrHeavyFreezingRain,
 
   "Patchy light rain with thunder": PatchyLightRainWithThunder,
+  "Patchy light rain in area with thunder": PatchyLightRainWithThunder,
   "Moderate or heavy rain with thunder": ModerateOrHeavyRainWithThunder,
   "Thundery outbreaks possible": ThunderyOutbreaksPossible,
   "Thundery outbreaks in nearby": ThunderyOutbreaksPossible,
@@ -140,7 +143,6 @@ export const conditionImages = {
 };
 
 const WeatherImages = ({ current }) => {
-  // console.log(data)
   const currentcondition = current && current.current.condition.text;
 
   return <img src={weatherImage} alt={currentcondition} />;
